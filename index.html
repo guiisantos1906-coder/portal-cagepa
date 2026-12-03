@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAGEPA | Companhia de Águas e Esgotos da Paraíba — Portal Oficial GovTech</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração Customizada Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cagepa: {
+                            navy: '#002244',
+                            blue: '#004A8F',
+                            primary: '#0055A5',
+                            cyan: '#0095D9',
+                            emerald: '#10B981',
+                            light: '#E6F4FA',
+                            surface: '#F4F8FB',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0, 51, 102, 0.08)',
+                        'card': '0 4px 20px -2px rgba(0, 51, 102, 0.06)',
+                        'glow': '0 0 25px rgba(0, 149, 217, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --base-font-size: 16px;
+        }
+        html {
+            font-size: var(--base-font-size);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        html.dark .glass-header {
+            background: rgba(15, 23, 42, 0.88);
+            border-bottom-color: rgba(51, 65, 85, 0.7);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 85% 20%, rgba(0, 149, 217, 0.30) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 80%, rgba(0, 74, 143, 0.45) 0%, transparent 50%),
+                        linear-gradient(135deg, #001B36 0%, #003366 52%, #004A8F 100%);
+        }
+        html.dark .hero-gradient {
+            background: radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.18) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 80%, rgba(2, 132, 199, 0.25) 0%, transparent 50%),
+                        linear-gradient(135deg, #020617 0%, #09152b 55%, #0c2447 100%);
+        }
+
+        .water-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0c16.569 0 30 13.431 30 30 0 16.569-13.431 30-30 30C13.431 60 0 46.569 0 30 0 13.431 13.431 0 30 0zm0 6C16.745 6 6 16.745 6 30s10.745 24 24 24 24-10.745 24-24S43.255 6 30 6z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Estilos do Mapa SVG Interativo da Paraíba */
+        .pb-region {
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            stroke: #ffffff;
+            stroke-width: 2.5;
+        }
+        html.dark .pb-region {
+            stroke: #0f172a;
+        }
+        .pb-region:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+        .pb-region.selected-region {
+            stroke: #002244;
+            stroke-width: 3.5;
+            filter: drop-shadow(0 8px 14px rgba(0, 74, 143, 0.32));
+        }
+        html.dark .pb-region.selected-region {
+            stroke: #38bdf8;
+            filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.38));
+        }
+
+        /* Range Slider Customizado */
+        input[type=range].cagepa-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: #E2E8F0;
+            outline: none;
+        }
+        html.dark input[type=range].cagepa-slider {
+            background: #334155;
+        }
+        input[type=range].cagepa-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #004A8F;
+            border: 4px solid #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 74, 143, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        html.dark input[type=range].cagepa-slider::-webkit-slider-thumb {
+            background: #38bdf8;
+            border-color: #0f172a;
+            box-shadow: 0 2px 12px rgba(56, 189, 248, 0.55);
+        }
+        input[type=range].cagepa-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: #0095D9;
+        }
+        html.dark input[type=range].cagepa-slider::-webkit-slider-thumb:hover {
+            background: #22d3ee;
+        }
+
+        /* Modo Alto Contraste (Acessibilidade GovTech) */
+        body.high-contrast {
+            background-color: #000000 !important;
+            color: #FFFF00 !important;
+        }
+        body.high-contrast *:not(.no-hc) {
+            background-color: #000000 !important;
+            color: #FFFF00 !important;
+            border-color: #FFFF00 !important;
+            box-shadow: none !important;
+            background-image: none !important;
+        }
+        body.high-contrast button,
+        body.high-contrast a.btn-hc {
+            background-color: #FFFF00 !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+        }
+        body.high-contrast input,
+        body.high-contrast select,
+        body.high-contrast textarea {
+            background-color: #111111 !important;
+            color: #FFFFFF !important;
+            border: 2px solid #FFFF00 !important;
+        }
+        body.high-contrast .pb-region {
+            fill: #111111 !important;
+            stroke: #FFFF00 !important;
+        }
+        body.high-contrast .pb-region.selected-region {
+            fill: #333300 !important;
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.65; transform: scale(1.18); }
+        }
+        .animate-pulse-dot {
+            animation: pulseSlow 2.2s infinite ease-in-out;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        html.dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 999px;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #004A8F;
+        }
+        html.dark ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+    </style>
+
+    <!-- Inicialização rápida do tema antes da pintura para evitar flash branco -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('cagepa-theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-cagepa-cyan selection:text-white transition-colors duration-300">
+
+    <!-- ===================================================================== -->
+    <!-- 1. TOPBAR INSTITUCIONAL & ACESSIBILIDADE (PADRÃO E-GOV / GOVTECH)     -->
+    <!-- ===================================================================== -->
+    <div class="bg-cagepa-navy dark:bg-[#020617] text-slate-200 text-xs border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <!-- Identificação Governo da Paraíba -->
+            <div class="flex items-center space-x-3">
+                <span class="inline-flex items-center gap-1.5 font-semibold tracking-wide text-white uppercase">
+                    <span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span>
+                    Governo do Estado da Paraíba
+                </span>
+                <span class="hidden md:inline text-slate-500">|</span>
+                <a href="#transparencia" class="hidden md:inline-flex items-center gap-1 hover:text-cagepa-cyan transition">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-cagepa-cyan"></i>
+                    Portal da Transparência
+                </a>
+                <a href="#qualidade-agua" class="hidden lg:inline-flex items-center gap-1 hover:text-cagepa-cyan transition">
+                    <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-cagepa-emerald"></i>
+                    Qualidade da Água
+                </a>
+                <a href="#ouvidoria" onclick="openServiceModal('ouvidoria')" class="hidden sm:inline-flex items-center gap-1 hover:text-cagepa-cyan transition">
+                    <i data-lucide="message-square-warning" class="w-3.5 h-3.5 text-cagepa-cyan"></i>
+                    Ouvidoria & e-SIC
+                </a>
+            </div>
+
+            <!-- Controles de Acessibilidade + Dark Mode + VLibras + Telefone 115 -->
+            <div class="flex items-center space-x-2 sm:space-x-3 ml-auto">
+                <!-- Toggle Modo Escuro (Dark Mode) -->
+                <button id="darkModeToggle" onclick="toggleDarkMode()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium transition border border-white/10" title="Alternar entre Modo Claro e Modo Escuro" aria-label="Alternar Modo Escuro">
+                    <span id="darkModeIconWrap" class="inline-flex items-center">
+                        <i data-lucide="moon" class="w-3.5 h-3.5 text-cyan-300"></i>
+                    </span>
+                    <span id="darkModeLabel" class="hidden sm:inline">Modo Escuro</span>
+                </button>
+
+                <!-- Badge VLibras -->
+                <button onclick="showToast('Suporte VLibras ativado: tradutor de Libras disponível para conteúdos institucionais.')" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/30 text-sky-200 hover:bg-sky-500/30 font-medium transition" title="Acessibilidade em Libras (VLibras)">
+                    <i data-lucide="accessibility" class="w-3.5 h-3.5 text-sky-300"></i>
+                    <span>VLibras</span>
+                </button>
+
+                <!-- Ajuste de Fonte -->
+                <div class="flex items-center bg-white/10 rounded-lg p-0.5" role="group" aria-label="Tamanho da fonte">
+                    <button onclick="changeFontSize(-1)" title="Diminuir fonte" class="px-2 py-0.5 rounded hover:bg-white/15 font-semibold text-white transition">A-</button>
+                    <button onclick="resetFontSize()" title="Tamanho padrão" class="px-1.5 py-0.5 rounded hover:bg-white/15 text-[11px] text-slate-300 transition">100%</button>
+                    <button onclick="changeFontSize(1)" title="Aumentar fonte" class="px-2 py-0.5 rounded hover:bg-white/15 font-semibold text-white transition">A+</button>
+                </div>
+
+                <!-- Toggle Alto Contraste -->
+                <button id="contrastToggle" onclick="toggleHighContrast()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium transition" title="Alternar Alto Contraste">
+                    <i data-lucide="contrast" class="w-3.5 h-3.5 text-cagepa-cyan"></i>
+                    <span class="hidden lg:inline">Alto Contraste</span>
+                </button>
+
+                <!-- Central 115 Copiável -->
+                <button onclick="copyToClipboard('115', 'Central de Atendimento 115 copiada!')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cagepa-cyan/25 border border-cagepa-cyan/40 text-cagepa-light hover:bg-cagepa-cyan hover:text-white font-semibold transition" title="Clique para copiar o telefone 115">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                    <span>Plantão: <strong>115</strong></span>
+                    <i data-lucide="copy" class="w-3 h-3 opacity-75"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HEADER PRINCIPAL FIXO (GLASSMORPHISM)                              -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 glass-header border-b border-slate-200/80 dark:border-slate-800 shadow-sm transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Vetorial Oficial Estilizada CAGEPA -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cagepa-blue via-cagepa-primary to-cagepa-cyan flex items-center justify-center text-white shadow-md group-hover:shadow-glow transition-all duration-300">
+                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 4C18 4 8 15.2 8 22.5C8 28.0228 12.4772 32.5 18 32.5C23.5228 32.5 28 28.0228 28 22.5C28 15.2 18 4 18 4Z" fill="white" fill-opacity="0.95"/>
+                            <path d="M10.5 23.5C13.5 21.5 16.5 25.5 19.5 23.5C22.5 21.5 24.5 23.5 26 24.5" stroke="#004A8F" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M12 27.5C14.8 25.8 17.5 28.8 20.5 27.2C22.5 26.1 24 27 25 27.6" stroke="#0095D9" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-2xl tracking-tight text-cagepa-blue dark:text-sky-400">CAGEPA</span>
+                            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-cagepa-light dark:bg-sky-950 text-cagepa-blue dark:text-sky-300 border border-cagepa-cyan/30 dark:border-sky-700/60">PB</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight hidden sm:block">Companhia de Águas e Esgotos da Paraíba</span>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden xl:flex items-center space-x-1">
+                    <a href="#servicos" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-cagepa-blue dark:hover:text-sky-400 hover:bg-cagepa-light/60 dark:hover:bg-slate-800/80 transition">Serviços</a>
+                    <a href="#mapa-operacao" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-cagepa-blue dark:hover:text-sky-400 hover:bg-cagepa-light/60 dark:hover:bg-slate-800/80 transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+                        Mapa & Operação
+                    </a>
+                    <a href="#rastreador-os" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-cagepa-blue dark:hover:text-sky-400 hover:bg-cagepa-light/60 dark:hover:bg-slate-800/80 transition">Rastrear OS</a>
+                    <a href="#simulador-tarifa" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-cagepa-blue dark:hover:text-sky-400 hover:bg-cagepa-light/60 dark:hover:bg-slate-800/80 transition">Simulador</a>
+                    <a href="#qualidade-agua" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-cagepa-blue dark:hover:text-sky-400 hover:bg-cagepa-light/60 dark:hover:bg-slate-800/80 transition">Qualidade</a>
+                    <a href="#noticias" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-cagepa-blue dark:hover:text-sky-400 hover:bg-cagepa-light/60 dark:hover:bg-slate-800/80 transition">Notícias</a>
+                </nav>
+
+                <!-- Botões de Ação Header -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openServiceModal('vazamento')" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200/80 dark:border-amber-800/70 transition">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+                        <span>Informar Vazamento</span>
+                    </button>
+
+                    <button onclick="openServiceModal('agencia')" class="btn-hc inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-cagepa-blue to-cagepa-cyan hover:brightness-110 shadow-md hover:shadow-lg transition-all">
+                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                        <span>Agência Virtual</span>
+                    </button>
+
+                    <!-- Menu Mobile Hamburger -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700" aria-label="Abrir Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Menu Mobile -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+            <a href="#servicos" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-cagepa-light dark:hover:bg-slate-800">Serviços ao Cidadão</a>
+            <a href="#mapa-operacao" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-cagepa-light dark:hover:bg-slate-800">Mapa Interativo & Abastecimento</a>
+            <a href="#rastreador-os" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-cagepa-light dark:hover:bg-slate-800">Rastreador de Ordem de Serviço (OS)</a>
+            <a href="#simulador-tarifa" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-cagepa-light dark:hover:bg-slate-800">Simulador de Consumo e Tarifa</a>
+            <a href="#qualidade-agua" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-cagepa-light dark:hover:bg-slate-800">Qualidade da Água por Cidade/Bairro</a>
+            <a href="#noticias" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-slate-700 dark:text-slate-200 hover:bg-cagepa-light dark:hover:bg-slate-800">Notícias e Editais</a>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                <button onclick="toggleMobileMenu(); openServiceModal('vazamento')" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/80">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                    Reportar Vazamento ou Falta d'Água
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 3. HERO SECTION DE ALTO IMPACTO + HUB DE AUTOATENDIMENTO RÁPIDO       -->
+    <!-- ===================================================================== -->
+    <section class="relative hero-gradient water-pattern text-white pt-12 pb-24 lg:pt-16 lg:pb-28 overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cagepa-cyan/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-cagepa-light mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>Saneamento Inteligente • 203 municípios paraibanos conectados</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] tracking-tight leading-[1.15] mb-5">
+                    Água, saneamento e transparência digital para toda a <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">Paraíba</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-200/90 max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Emita sua 2ª via com PIX em segundos, acompanhe ordens de serviço em tempo real, simule sua fatura ou consulte o mapa operacional da sua região.
+                </p>
+
+                <!-- Barra de Busca Inteligente -->
+                <div class="relative max-w-2xl mx-auto mb-5">
+                    <div class="flex items-center bg-white dark:bg-slate-900 rounded-2xl p-2 shadow-2xl border border-white/20 dark:border-slate-700 focus-within:ring-4 focus-within:ring-cagepa-cyan/40 transition">
+                        <div class="pl-3 pr-2 text-slate-400">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="heroSearchInput"
+                            onkeyup="filterSearchSuggestions(this.value)"
+                            onfocus="showSearchSuggestions()"
+                            placeholder="O que você precisa? Ex: 2ª via, rastrear OS, simulador, falta de água..." 
+                            class="w-full py-2.5 px-2 text-slate-800 dark:text-slate-100 placeholder-slate-400 text-sm sm:text-base focus:outline-none bg-transparent"
+                        >
+                        <button onclick="executeHeroSearch()" class="btn-hc px-5 py-2.5 rounded-xl bg-cagepa-blue hover:bg-cagepa-navy dark:bg-sky-600 dark:hover:bg-sky-500 text-white font-semibold text-sm transition shrink-0">
+                            Buscar
+                        </button>
+                    </div>
+
+                    <!-- Dropdown de Sugestões Instantâneas -->
+                    <div id="searchSuggestionsBox" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 text-left overflow-hidden z-30 text-slate-800 dark:text-slate-100">
+                        <div class="px-4 py-2 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            Acesso Direto Sugerido
+                        </div>
+                        <div id="suggestionsList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+                    </div>
+                </div>
+
+                <!-- Tags Rápidas Abaixo da Busca -->
+                <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+                    <span class="text-slate-300 font-medium">Acesso rápido:</span>
+                    <button onclick="openServiceModal('segunda-via')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">2ª via & PIX</button>
+                    <button onclick="scrollToSection('mapa-operacao')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">Mapa do Abastecimento</button>
+                    <button onclick="scrollToSection('rastreador-os')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">Rastrear Protocolo</button>
+                    <button onclick="scrollToSection('simulador-tarifa')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">Simulador de Conta</button>
+                    <button onclick="scrollToSection('qualidade-agua')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">Qualidade da Água</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- GRID DE AÇÕES RÁPIDAS (SOBREPOSTO AO HERO PARA MÁXIMA USABILIDADE)    -->
+    <!-- ===================================================================== -->
+    <section id="servicos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 relative z-20 mb-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            
+            <!-- Card 1: 2ª Via Expressa -->
+            <div onclick="openServiceModal('segunda-via')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft border-2 border-cagepa-cyan/50 dark:border-sky-500/50 hover:border-cagepa-cyan dark:hover:border-sky-400 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-cagepa-cyan dark:bg-sky-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl-xl">
+                    Mais Acessado
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-cagepa-light dark:bg-sky-950 text-cagepa-blue dark:text-sky-400 flex items-center justify-center shrink-0 group-hover:bg-cagepa-blue dark:group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-cagepa-blue dark:group-hover:text-sky-400 transition">2ª Via Expressa</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Consulte faturas em aberto, copie o código de barras ou pague via PIX instantâneo.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-cagepa-blue dark:text-sky-400 mt-3">
+                            Emitir agora <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Comunicar Vazamento / Falta d'Água -->
+            <div onclick="openServiceModal('vazamento')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                        <i data-lucide="droplets" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">Comunicar Vazamento</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Informe vazamentos na rua, esgoto obstruído ou falta d'água e acompanhe a OS ao vivo.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-600 dark:text-amber-400 mt-3">
+                            Abrir chamado técnico <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Rastreador de Protocolo / OS -->
+            <div onclick="scrollToSection('rastreador-os')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i data-lucide="navigation" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">Rastreador de OS</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Acompanhe etapa por etapa o deslocamento e a execução da equipe técnica no seu bairro.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-3">
+                            Rastrear protocolo <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Ligação Nova & Titularidade -->
+            <div onclick="openServiceModal('religacao')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft border border-slate-200/80 dark:border-slate-800 hover:border-cagepa-blue dark:hover:border-sky-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 group-hover:bg-sky-600 group-hover:text-white transition-colors">
+                        <i data-lucide="wrench" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-cagepa-blue dark:group-hover:text-sky-400 transition">Ligação Nova & Religação</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Solicite religação após pagamento, nova ligação de água/esgoto ou troca de titularidade.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-sky-600 dark:text-sky-400 mt-3">
+                            Solicitar serviço <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Simulador de Consumo & Tarifa -->
+            <div onclick="scrollToSection('simulador-tarifa')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i data-lucide="calculator" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-400 transition">Simulador de Tarifa</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Calcule o valor estimado da sua conta por m³ ou número de moradores na residência.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 mt-3">
+                            Simular conta <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Certidão Negativa & Tarifa Social -->
+            <div onclick="openServiceModal('certidao')" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-soft border border-slate-200/80 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500 transition-all duration-300 hover:-translate-y-1">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                        <i data-lucide="badge-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition">Certidão Negativa (CND)</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Emita gratuitamente a Certidão Negativa de Débitos com validação digital imediata.</p>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-teal-600 dark:text-teal-400 mt-3">
+                            Emitir certidão <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. MAPA INTERATIVO DA PARAÍBA (SVG) + PAINEL DE OPERAÇÃO EM TEMPO REAL -->
+    <!-- ===================================================================== -->
+    <section id="mapa-operacao" class="py-16 bg-white dark:bg-slate-900 border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cagepa-light dark:bg-sky-950/80 text-cagepa-blue dark:text-sky-300 text-xs font-bold uppercase tracking-wider mb-3 border border-transparent dark:border-sky-800/60">
+                        <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                        Centro de Controle Operacional (CCO) • Paraíba
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+                        Mapa Interativo de Abastecimento & Mananciais
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-1 text-sm sm:text-base max-w-2xl">
+                        Clique ou passe o cursor sobre qualquer Gerência Regional no mapa da Paraíba para visualizar a situação da rede, manutenções e reservação hídrica.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 self-start lg:self-auto">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Telemetria sincronizada hoje às <strong id="liveClock" class="text-slate-800 dark:text-white">12:14</strong></span>
+                </div>
+            </div>
+
+            <!-- Botões Rápidos de Seleção de Regional -->
+            <div class="flex flex-wrap gap-2 mb-8">
+                <button onclick="selectRegionalMap('litoral')" id="btn-map-litoral" class="map-pill-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cagepa-blue text-white shadow-sm transition">
+                    GRLI • Litoral (João Pessoa)
+                </button>
+                <button onclick="selectRegionalMap('borborema')" id="btn-map-borborema" class="map-pill-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    GRBO • Borborema (Campina Grande)
+                </button>
+                <button onclick="selectRegionalMap('espinharas')" id="btn-map-espinharas" class="map-pill-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    GRES • Espinharas (Patos)
+                </button>
+                <button onclick="selectRegionalMap('alto-piranhas')" id="btn-map-alto-piranhas" class="map-pill-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    GRAP • Alto Piranhas (Sousa / Cajazeiras)
+                </button>
+            </div>
+
+            <!-- Grid: Mapa SVG da Paraíba (Esquerda) + Painel Dinâmico (Direita) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Coluna Esquerda (7 cols): Mapa Vetorial Estilizado da Paraíba -->
+                <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/60 rounded-3xl p-5 sm:p-7 border border-slate-200/90 dark:border-slate-700/80 shadow-card flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Estado da Paraíba • 4 Gerências Regionais</span>
+                        <div class="flex items-center gap-3 text-[11px] font-semibold">
+                            <span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Normal</span>
+                            <span class="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Manutenção</span>
+                            <span class="inline-flex items-center gap-1 text-sky-700 dark:text-sky-400"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Intermitência</span>
+                        </div>
+                    </div>
+
+                    <!-- SVG Mapa da Paraíba Dividido nas 4 Regionais -->
+                    <div class="w-full flex items-center justify-center my-auto py-2">
+                        <svg viewBox="0 0 760 400" class="w-full h-auto max-h-[360px] drop-shadow-sm" role="img" aria-label="Mapa Interativo das Gerências Regionais da CAGEPA na Paraíba">
+                            <defs>
+                                <linearGradient id="gradLitoral" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.88"/>
+                                    <stop offset="100%" stop-color="#059669" stop-opacity="0.95"/>
+                                </linearGradient>
+                                <linearGradient id="gradBorborema" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.85"/>
+                                    <stop offset="100%" stop-color="#D97706" stop-opacity="0.95"/>
+                                </linearGradient>
+                                <linearGradient id="gradEspinharas" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0095D9" stop-opacity="0.85"/>
+                                    <stop offset="100%" stop-color="#004A8F" stop-opacity="0.95"/>
+                                </linearGradient>
+                                <linearGradient id="gradAltoPiranhas" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0284C7" stop-opacity="0.88"/>
+                                    <stop offset="100%" stop-color="#0369A1" stop-opacity="0.95"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Oceano Atlântico (Indicação Leste) -->
+                            <text x="695" y="130" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="2" transform="rotate(75 695,130)">OCEANO ATLÂNTICO</text>
+
+                            <!-- 1. ALTO PIRANHAS (Extremo Oeste - Sousa / Cajazeiras) -->
+                            <path id="region-alto-piranhas"
+                                onclick="selectRegionalMap('alto-piranhas')"
+                                onmouseenter="previewRegionalMap('alto-piranhas')"
+                                class="pb-region"
+                                fill="url(#gradAltoPiranhas)"
+                                d="M 45,175 L 95,120 L 165,115 L 215,155 L 220,235 L 185,295 L 115,315 L 55,280 L 35,225 Z"
+                            />
+
+                            <!-- 2. ESPINHARAS (Centro-Oeste / Sertão - Patos) -->
+                            <path id="region-espinharas"
+                                onclick="selectRegionalMap('espinharas')"
+                                onmouseenter="previewRegionalMap('espinharas')"
+                                class="pb-region"
+                                fill="url(#gradEspinharas)"
+                                d="M 215,155 L 285,135 L 365,155 L 375,245 L 340,325 L 245,335 L 185,295 L 220,235 Z"
+                            />
+
+                            <!-- 3. BORBOREMA (Agreste / Cariri - Campina Grande) -->
+                            <path id="region-borborema"
+                                onclick="selectRegionalMap('borborema')"
+                                onmouseenter="previewRegionalMap('borborema')"
+                                class="pb-region"
+                                fill="url(#gradBorborema)"
+                                d="M 365,155 L 465,125 L 545,145 L 555,245 L 515,320 L 410,335 L 340,325 L 375,245 Z"
+                            />
+
+                            <!-- 4. LITORAL (Zona da Mata / Litoral - João Pessoa) -->
+                            <path id="region-litoral"
+                                onclick="selectRegionalMap('litoral')"
+                                onmouseenter="previewRegionalMap('litoral')"
+                                class="pb-region selected-region"
+                                fill="url(#gradLitoral)"
+                                d="M 545,145 L 625,120 L 665,155 L 680,235 L 660,305 L 580,315 L 515,320 L 555,245 Z"
+                            />
+
+                            <!-- Marcador Sede: Cajazeiras / Sousa (GRAP) -->
+                            <g onclick="selectRegionalMap('alto-piranhas')" class="cursor-pointer">
+                                <circle cx="125" cy="215" r="11" fill="#ffffff" fill-opacity="0.3" class="animate-pulse-dot"/>
+                                <circle cx="125" cy="215" r="5.5" fill="#ffffff" stroke="#002244" stroke-width="2"/>
+                                <text x="125" y="198" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">GRAP</text>
+                                <text x="125" y="236" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">Sousa / Cajazeiras</text>
+                            </g>
+
+                            <!-- Marcador Sede: Patos (GRES) -->
+                            <g onclick="selectRegionalMap('espinharas')" class="cursor-pointer">
+                                <circle cx="285" cy="235" r="11" fill="#ffffff" fill-opacity="0.3" class="animate-pulse-dot"/>
+                                <circle cx="285" cy="235" r="5.5" fill="#ffffff" stroke="#002244" stroke-width="2"/>
+                                <text x="285" y="218" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">GRES</text>
+                                <text x="285" y="256" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">Patos</text>
+                            </g>
+
+                            <!-- Marcador Sede: Campina Grande (GRBO) -->
+                            <g onclick="selectRegionalMap('borborema')" class="cursor-pointer">
+                                <circle cx="455" cy="225" r="12" fill="#ffffff" fill-opacity="0.35" class="animate-pulse-dot"/>
+                                <circle cx="455" cy="225" r="6" fill="#ffffff" stroke="#002244" stroke-width="2"/>
+                                <text x="455" y="207" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">GRBO</text>
+                                <text x="455" y="246" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">Campina Grande</text>
+                            </g>
+
+                            <!-- Marcador Sede: João Pessoa (GRLI) -->
+                            <g onclick="selectRegionalMap('litoral')" class="cursor-pointer">
+                                <circle cx="622" cy="220" r="13" fill="#ffffff" fill-opacity="0.4" class="animate-pulse-dot"/>
+                                <circle cx="622" cy="220" r="6.5" fill="#ffffff" stroke="#002244" stroke-width="2.5"/>
+                                <text x="615" y="201" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">GRLI</text>
+                                <text x="612" y="242" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">João Pessoa</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span>Dica: Clique em uma regional para fixar os dados no painel ao lado.</span>
+                        <span class="font-bold text-cagepa-blue dark:text-sky-400">203 Municípios</span>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita (5 cols): Painel Dinâmico da Regional Selecionada -->
+                <div class="lg:col-span-5">
+                    <div id="regionalDetailPanel" class="bg-slate-50 dark:bg-slate-800/60 rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-slate-700/80 shadow-card h-full flex flex-col justify-between transition-all">
+                        <!-- Renderizado dinamicamente via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. RASTREADOR DE ORDEM DE SERVIÇO (OS) & PROTOCOLO "LIVE TRACKING"    -->
+    <!-- ===================================================================== -->
+    <section id="rastreador-os" class="py-16 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200/90 dark:border-slate-800 shadow-soft">
+                
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-200/80 dark:border-slate-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-200 dark:border-emerald-800/60">
+                            <i data-lucide="radar" class="w-3.5 h-3.5"></i>
+                            Live Tracking • Equipes de Campo
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+                            Rastreador de Ordem de Serviço (OS)
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1 text-sm sm:text-base">
+                            Acompanhe em tempo real o andamento da sua solicitação de reparo, vazamento, religação ou vistoria.
+                        </p>
+                    </div>
+
+                    <!-- Formulário de Busca de Protocolo -->
+                    <form onsubmit="trackProtocolSubmit(event)" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+                        <div class="relative flex-1 sm:w-64">
+                            <input 
+                                type="text" 
+                                id="protocolSearchInput" 
+                                value="OS-2026-491820"
+                                placeholder="Ex: OS-2026-491820" 
+                                class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-sm font-bold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-cagepa-cyan focus:outline-none uppercase"
+                            >
+                        </div>
+                        <button type="submit" class="btn-hc px-5 py-3 rounded-xl bg-cagepa-blue hover:bg-cagepa-navy dark:bg-sky-600 dark:hover:bg-sky-500 text-white font-bold text-sm transition flex items-center justify-center gap-2 shrink-0">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            Rastrear OS
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Exemplos Rápidos de Protocolo -->
+                <div class="flex flex-wrap items-center gap-2 py-4 text-xs">
+                    <span class="text-slate-500 dark:text-slate-400 font-semibold">Testar protocolos:</span>
+                    <button onclick="loadProtocolTracking('OS-2026-491820')" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cagepa-light dark:hover:bg-slate-700 text-cagepa-blue dark:text-sky-400 font-mono font-bold transition">OS-2026-491820 (Em Execução)</button>
+                    <button onclick="loadProtocolTracking('OS-2026-310455')" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cagepa-light dark:hover:bg-slate-700 text-cagepa-blue dark:text-sky-400 font-mono font-bold transition">OS-2026-310455 (Concluída)</button>
+                    <button onclick="openServiceModal('vazamento')" class="px-3 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/70 hover:bg-amber-100 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 font-bold border border-amber-200 dark:border-amber-800/60 transition">+ Abrir Nova OS e Rastrear</button>
+                </div>
+
+                <!-- Container Dinâmico da Timeline da OS -->
+                <div id="osTrackingDisplay" class="mt-4">
+                    <!-- Renderizado via JS -->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SIMULADOR INTERATIVO DE CONSUMO E TARIFA CAGEPA                   -->
+    <!-- ===================================================================== -->
+    <section id="simulador-tarifa" class="py-16 bg-white dark:bg-slate-900 border-y border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider mb-3 border border-indigo-200 dark:border-indigo-800/60">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+                    Planejamento & Transparência Tarifária
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+                    Simulador de Consumo e Tarifa CAGEPA
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">
+                    Estime o valor da sua fatura mensal ajustando o consumo em metros cúbicos (m³) ou informando quantas pessoas moram na sua residência.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Controles do Simulador (Esquerda - 7 cols) -->
+                <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/60 rounded-3xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-700/80 shadow-card space-y-6">
+                    
+                    <!-- Categoria Tarifária -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">1. Categoria do Imóvel</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button type="button" onclick="setTariffCategory('residencial', this)" class="tariff-cat-btn active py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-cagepa-blue text-white shadow-sm transition">
+                                Residencial Normal
+                            </button>
+                            <button type="button" onclick="setTariffCategory('social', this)" class="tariff-cat-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                                Tarifa Social
+                            </button>
+                            <button type="button" onclick="setTariffCategory('comercial', this)" class="tariff-cat-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                                Comercial
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Atalho por Número de Moradores -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">2. Estimar por Número de Moradores (Opcional)</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setConsumptionByPeople(1)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-cagepa-light dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition">1 pessoa (~5 m³)</button>
+                            <button type="button" onclick="setConsumptionByPeople(2)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-cagepa-light dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition">2 pessoas (~9 m³)</button>
+                            <button type="button" onclick="setConsumptionByPeople(3)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-cagepa-light dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition">3 pessoas (~13 m³)</button>
+                            <button type="button" onclick="setConsumptionByPeople(4)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-cagepa-light dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition">4 pessoas (~17 m³)</button>
+                            <button type="button" onclick="setConsumptionByPeople(6)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-cagepa-light dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition">6+ pessoas (~25 m³)</button>
+                        </div>
+                    </div>
+
+                    <!-- Slider de Consumo em m³ -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center justify-between mb-3">
+                            <label for="consumptionSlider" class="text-sm font-bold text-slate-800 dark:text-slate-100">3. Consumo Mensal Desejado</label>
+                            <div class="px-3.5 py-1 rounded-xl bg-cagepa-light dark:bg-sky-950 text-cagepa-blue dark:text-sky-300 font-display font-extrabold text-lg">
+                                <span id="consumptionValueDisplay">14</span> m³ <span class="text-xs font-normal text-slate-500 dark:text-slate-400">(<span id="litersValueDisplay">14.000</span> litros)</span>
+                            </div>
+                        </div>
+                        <input type="range" id="consumptionSlider" min="0" max="50" value="14" oninput="updateTariffSimulation()" class="cagepa-slider">
+                        <div class="flex justify-between text-[11px] font-semibold text-slate-400 mt-2">
+                            <span>0 m³ (Mínimo)</span>
+                            <span>10 m³</span>
+                            <span>20 m³</span>
+                            <span>35 m³</span>
+                            <span>50 m³</span>
+                        </div>
+                    </div>
+
+                    <!-- Checkbox Rede de Esgoto -->
+                    <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <div>
+                            <span class="font-bold text-sm text-slate-800 dark:text-slate-100 block">Imóvel conectado à Rede Coletora de Esgoto</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Tarifa de esgoto corresponde a 80% do valor da água (padrão ARPB)</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="sewageToggle" checked onchange="updateTariffSimulation()" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cagepa-emerald"></div>
+                        </label>
+                    </div>
+
+                </div>
+
+                <!-- Resultado da Simulação (Direita - 5 cols) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-br from-cagepa-navy via-cagepa-blue to-cagepa-primary dark:from-slate-950 dark:via-[#0b2347] dark:to-[#0f356b] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-transparent dark:border-sky-800/40 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-xs font-bold uppercase tracking-wider text-cyan-200">Resumo Estimado da Fatura</span>
+                                <span id="simCategoryBadge" class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">Residencial</span>
+                            </div>
+
+                            <div class="mb-6">
+                                <span class="text-xs text-slate-300 block">Valor Total Estimado</span>
+                                <div class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mt-1" id="simTotalAmount">
+                                    R$ 95,40
+                                </div>
+                                <span class="text-xs text-cyan-200 mt-1 block" id="simBracketInfo">Faixa 2 (11 a 20 m³) • Tarifa mínima até 10 m³</span>
+                            </div>
+
+                            <!-- Barra de Composição Água vs Esgoto -->
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15 space-y-3 mb-6">
+                                <div class="flex justify-between text-sm">
+                                    <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-cyan-300"></span> Abastecimento de Água</span>
+                                    <strong id="simWaterAmount">R$ 53,00</strong>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Coleta de Esgoto (80%)</span>
+                                    <strong id="simSewageAmount">R$ 42,40</strong>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden flex">
+                                    <div id="simWaterBar" class="bg-cyan-300 h-full transition-all duration-300" style="width: 56%"></div>
+                                    <div id="simSewageBar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 44%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dica Inteligente Dinâmica -->
+                        <div class="bg-white/10 rounded-2xl p-4 border border-white/15 flex items-start gap-3 text-xs text-slate-100">
+                            <i data-lucide="lightbulb" class="w-5 h-5 text-amber-300 shrink-0 mt-0.5"></i>
+                            <p id="simEcoTip">Consumo equilibrado! Manter o consumo até 15 m³ garante economia na faixa intermediária e preserva os mananciais.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CENTRAL DE TRANSPARÊNCIA & QUALIDADE DA ÁGUA POR CIDADE/BAIRRO     -->
+    <!-- ===================================================================== -->
+    <section id="qualidade-agua" class="py-16 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 text-xs font-bold uppercase tracking-wider mb-3 border border-teal-200 dark:border-teal-800/60">
+                        <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+                        Decreto Federal 5.440 • Controle Laboratorial
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+                        Qualidade da Água na Sua Torneira
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-1 text-sm sm:text-base max-w-2xl">
+                        Consulte os resultados das análises físico-químicas e bacteriológicas realizadas diariamente nos laboratórios da CAGEPA.
+                    </p>
+                </div>
+
+                <!-- Seletor de Cidade / Bairro -->
+                <div class="w-full lg:w-80">
+                    <label for="waterQualitySelect" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Selecione sua Cidade / Bairro:</label>
+                    <select id="waterQualitySelect" onchange="renderWaterQuality(this.value)" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-800 dark:text-slate-100 shadow-sm focus:ring-2 focus:ring-cagepa-cyan focus:outline-none">
+                        <option value="jp-mangabeira">João Pessoa — Mangabeira / Bancários</option>
+                        <option value="jp-manaira">João Pessoa — Manaíra / Tambaú</option>
+                        <option value="jp-centro">João Pessoa — Centro / Jaguaribe</option>
+                        <option value="cg-catole">Campina Grande — Catolé / Itararé</option>
+                        <option value="cg-centro">Campina Grande — Centro / Prata</option>
+                        <option value="patos">Patos — Centro / Belo Horizonte</option>
+                        <option value="sousa">Sousa — Centro / Jardim Sorrilândia</option>
+                        <option value="cabedelo">Cabedelo — Intermares / Centro</option>
+                        <option value="santarita">Santa Rita — Tibiri / Centro</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Painel de Parâmetros Laboratoriais -->
+            <div id="waterQualityContainer" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-card">
+                <!-- Renderizado via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. ÚLTIMAS NOTÍCIAS & COMUNICADOS OFICIAIS                            -->
+    <!-- ===================================================================== -->
+    <section id="noticias" class="py-16 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cagepa-cyan dark:text-sky-400">Sala de Imprensa</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">
+                        Notícias & Comunicados Oficiais
+                    </h2>
+                </div>
+
+                <!-- Filtros de Categoria -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterNews('todas', this)" class="news-tab active px-3.5 py-2 rounded-xl text-xs font-bold bg-cagepa-blue text-white transition">Todas</button>
+                    <button onclick="filterNews('Abastecimento', this)" class="news-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Abastecimento</button>
+                    <button onclick="filterNews('Obras', this)" class="news-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Obras</button>
+                    <button onclick="filterNews('Institucional', this)" class="news-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Institucional</button>
+                    <button onclick="filterNews('Editais', this)" class="news-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Editais</button>
+                </div>
+            </div>
+
+            <div id="newsGridContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. RODAPÉ COMPLETO GOVTECH, APPS & TRANSPARÊNCIA                      -->
+    <!-- ===================================================================== -->
+    <footer id="transparencia" class="bg-cagepa-navy dark:bg-[#020617] text-slate-300 pt-16 pb-10 border-t border-white/10">
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#transparencia" onclick="showToast('Abrindo Portal da Transparência CAGEPA...')" class="hover:text-cagepa-cyan transition">Acesso à Informação (LAI / e-SIC)</a></li>
+                        <li><a href="#transparencia" onclick="showToast('Abrindo Licitações e Contratos...')" class="hover:text-cagepa-cyan transition">Licitações, Editais e Contratos</a></li>
+                        <li><a href="#qualidade-agua" class="hover:text-cagepa-cyan transition">Qualidade da Água (Decreto 5.440)</a></li>
+                        <li><a href="#transparencia" onclick="showToast('Abrindo Estrutura Tarifária ARPB...')" class="hover:text-cagepa-cyan transition">Estrutura Tarifária (ARPB)</a></li>
+                        <li><a href="#transparencia" onclick="showToast('Abrindo Governança e Integridade...')" class="hover:text-cagepa-cyan transition">Governança e Compliance</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Ouvidoria & Redes -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Ouvidoria & Controle Social</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                        Registre elogios, sugestões, denúncias ou reclamações com acompanhamento transparente pela Ouvidoria CAGEPA.
+                    </p>
+                    <button onclick="openServiceModal('ouvidoria')" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition mb-5">
+                        Acessar Ouvidoria Digital
+                    </button>
+                    <div class="flex items-center gap-3">
+                        <a href="#redes" onclick="showToast('Perfil Oficial @cagepapb')" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-cagepa-cyan flex items-center justify-center text-white transition">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#redes" onclick="showToast('Canal Oficial CAGEPA Paraíba')" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-cagepa-cyan flex items-center justify-center text-white transition">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#redes" onclick="showToast('Página Oficial CAGEPA PB')" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-cagepa-cyan flex items-center justify-center text-white transition">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>© 2026 CAGEPA — Companhia de Águas e Esgotos da Paraíba. Todos os direitos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#privacidade" onclick="showToast('Política de Privacidade LGPD exibida')" class="hover:text-white transition">Política de Privacidade (LGPD)</a>
+                    <span>•</span>                    <span>Governo da Paraíba</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 10. ASSISTENTE VIRTUAL FLUTUANTE ("GOTA - ATENDIMENTO DIGITAL CAGEPA")-->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <div id="gotaChatWindow" class="hidden w-[92vw] sm:w-96 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden mb-3 transition-all">
+            <div class="bg-gradient-to-r from-cagepa-blue to-cagepa-cyan p-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center font-display font-extrabold text-lg">
+                        💧
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-sm">Gota • Assistente CAGEPA</h4>
+                        <span class="text-[11px] text-cyan-100 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-300 inline-block"></span> Online 24h
+                        </span>
+                    </div>
+                </div>
+                <button onclick="toggleChatWidget(false)" class="p-1.5 rounded-xl hover:bg-white/15 transition" aria-label="Fechar chat">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="chatMessages" class="p-4 h-72 overflow-y-auto space-y-3 bg-slate-50 dark:bg-slate-950 text-sm">
+                <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl rounded-tl-none border border-slate-200/80 dark:border-slate-800 shadow-sm text-slate-700 dark:text-slate-200">
+                    Olá! Eu sou a <strong>Gota</strong>, assistente digital da CAGEPA Paraíba. 👋<br><br>
+                    Posso abrir sua 2ª via, rastrear ordens de serviço, simular tarifas ou consultar a qualidade da água. Como posso ajudar?
+                </div>
+            </div>
+
+            <!-- Chips de Ação Rápida -->
+            <div class="px-3 py-2 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex gap-1.5 overflow-x-auto">
+                <button onclick="askGota('Emitir 2ª via de conta')" class="shrink-0 px-3 py-1.5 rounded-full bg-cagepa-light dark:bg-sky-950 text-cagepa-blue dark:text-sky-300 text-xs font-semibold hover:bg-cagepa-blue hover:text-white transition">
+                    2ª via & PIX
+                </button>
+                <button onclick="askGota('Rastrear Ordem de Serviço')" class="shrink-0 px-3 py-1.5 rounded-full bg-cagepa-light dark:bg-sky-950 text-cagepa-blue dark:text-sky-300 text-xs font-semibold hover:bg-cagepa-blue hover:text-white transition">
+                    Rastrear OS
+                </button>
+                <button onclick="askGota('Simular valor da conta')" class="shrink-0 px-3 py-1.5 rounded-full bg-cagepa-light dark:bg-sky-950 text-cagepa-blue dark:text-sky-300 text-xs font-semibold hover:bg-cagepa-blue hover:text-white transition">
+                    Simulador
+                </button>
+                <button onclick="askGota('Qualidade da água')" class="shrink-0 px-3 py-1.5 rounded-full bg-cagepa-light dark:bg-sky-950 text-cagepa-blue dark:text-sky-300 text-xs font-semibold hover:bg-cagepa-blue hover:text-white transition">
+                    Qualidade da água
+                </button>
+            </div>
+
+            <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+                <input type="text" id="chatInput" placeholder="Digite sua dúvida..." class="flex-1 text-sm px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-cagepa-cyan border border-transparent focus:border-cagepa-cyan">
+                <button type="submit" class="btn-hc p-2.5 rounded-xl bg-cagepa-blue hover:bg-cagepa-navy dark:bg-sky-600 dark:hover:bg-sky-500 text-white transition" aria-label="Enviar">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <button onclick="toggleChatWidget()" class="btn-hc group flex items-center gap-3 px-4 py-3.5 rounded-full bg-gradient-to-r from-cagepa-blue to-cagepa-cyan text-white shadow-xl hover:shadow-glow transition-all duration-300">
+            <span class="text-xl">💧</span>
+            <span class="font-display font-bold text-sm hidden sm:inline">Fale com a Gota</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DINÂMICO UNIVERSAL                                              -->
+    <!-- ===================================================================== -->
+    <div id="universalModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-modal="true" role="dialog">
+        <div onclick="closeUniversalModal()" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm transition-opacity"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden transform transition-all text-slate-800 dark:text-slate-100">
+                <div class="bg-cagepa-blue dark:bg-slate-950 px-6 py-4 text-white flex items-center justify-between border-b border-transparent dark:border-slate-800">
+                    <div class="flex items-center gap-2.5">
+                        <i id="modalIcon" data-lucide="file-text" class="w-5 h-5 text-cagepa-cyan"></i>
+                        <h3 id="modalTitle" class="font-display font-bold text-lg">Serviço CAGEPA</h3>
+                    </div>
+                    <button onclick="closeUniversalModal()" class="p-1.5 rounded-xl hover:bg-white/15 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div id="modalBody" class="p-6 max-h-[82vh] overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST DE NOTIFICAÇÃO                                                  -->
+    <!-- ===================================================================== -->
+    <div id="toastNotification" class="fixed top-24 right-5 z-50 hidden transform transition-all duration-300">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/10 dark:border-slate-700 flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+            <span id="toastMessage">Ação concluída com sucesso!</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTEGRADO PONTA A PONTA                                    -->
+    <!-- ===================================================================== -->
+    <script>
+        lucide.createIcons();
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateLiveClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const clockEl = document.getElementById('liveClock');
+            if (clockEl) clockEl.textContent = `${hh}:${mm}`;
+        }
+        updateLiveClock();
+
+        // =====================================================================
+        // 1. ACESSIBILIDADE, DARK MODE & MENU
+        // =====================================================================
+        let currentFontScale = 16;
+
+        function updateDarkModeButtonUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const iconWrap = document.getElementById('darkModeIconWrap');
+            const labelEl = document.getElementById('darkModeLabel');
+            if (!iconWrap || !labelEl) return;
+
+            if (isDark) {
+                iconWrap.innerHTML = `<i data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i>`;
+                labelEl.textContent = 'Modo Claro';
+            } else {
+                iconWrap.innerHTML = `<i data-lucide="moon" class="w-3.5 h-3.5 text-cyan-300"></i>`;
+                labelEl.textContent = 'Modo Escuro';
+            }
+            lucide.createIcons();
+        }
+
+        function toggleDarkMode() {
+            // Desativa alto contraste ao alternar para dark/light mode para evitar conflito
+            if (document.body.classList.contains('high-contrast')) {
+                document.body.classList.remove('high-contrast');
+            }
+            const htmlEl = document.documentElement;
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('cagepa-theme', isDark ? 'dark' : 'light');
+            updateDarkModeButtonUI();
+            showToast(isDark ? 'Modo Escuro (Dark Mode) ativado' : 'Modo Claro ativado');
+        }
+
+        // Sincronizar ícone inicial caso tenha carregado do localStorage
+        updateDarkModeButtonUI();
+
+        function changeFontSize(delta) {
+            currentFontScale = Math.min(20, Math.max(13, currentFontScale + delta));
+            document.documentElement.style.setProperty('--base-font-size', currentFontScale + 'px');
+            showToast(`Tamanho da fonte: ${Math.round((currentFontScale / 16) * 100)}%`);
+        }
+
+        function resetFontSize() {
+            currentFontScale = 16;
+            document.documentElement.style.setProperty('--base-font-size', '16px');
+            showToast('Tamanho da fonte restaurado para 100%');
+        }
+
+        function toggleHighContrast() {
+            const willActivateHC = !document.body.classList.contains('high-contrast');
+            if (willActivateHC && document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('cagepa-theme', 'light');
+                updateDarkModeButtonUI();
+            }
+            document.body.classList.toggle('high-contrast');
+            const isHC = document.body.classList.contains('high-contrast');
+            showToast(isHC ? 'Modo Alto Contraste ativado' : 'Modo Alto Contraste desativado');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3400);
+        }
+
+        function copyToClipboard(text, successMsg = 'Copiado para a área de transferência!') {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(successMsg);
+        }
+
+        // =====================================================================
+        // 2. BUSCA INTELIGENTE NO HERO
+        // =====================================================================
+        const searchCatalog = [
+            { title: '2ª Via Expressa & Pagamento PIX', category: 'Faturas', action: () => openServiceModal('segunda-via') },
+            { title: 'Comunicar Vazamento ou Falta d\'Água', category: 'Emergência', action: () => openServiceModal('vazamento') },
+            { title: 'Rastreador de Ordem de Serviço (OS)', category: 'Live Tracking', action: () => scrollToSection('rastreador-os') },
+            { title: 'Mapa Interativo de Abastecimento da Paraíba', category: 'Operação', action: () => scrollToSection('mapa-operacao') },
+            { title: 'Simulador de Consumo e Tarifa CAGEPA', category: 'Calculadora', action: () => scrollToSection('simulador-tarifa') },
+            { title: 'Qualidade da Água por Cidade e Bairro', category: 'Laboratório', action: () => scrollToSection('qualidade-agua') },
+            { title: 'Ligação Nova & Religação de Água', category: 'Serviços', action: () => openServiceModal('religacao') },
+            { title: 'Emitir Certidão Negativa de Débitos (CND)', category: 'Documentos', action: () => openServiceModal('certidao') },
+        ];
+
+        function showSearchSuggestions() {
+            filterSearchSuggestions(document.getElementById('heroSearchInput').value);
+            document.getElementById('searchSuggestionsBox').classList.remove('hidden');
+        }
+
+        function filterSearchSuggestions(query) {
+            const box = document.getElementById('searchSuggestionsBox');
+            const list = document.getElementById('suggestionsList');
+            const q = query.toLowerCase().trim();
+
+            const filtered = searchCatalog.filter(item => 
+                item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)
+            );
+
+            list.innerHTML = '';
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="p-4 text-sm text-slate-500 dark:text-slate-400">Nenhum serviço encontrado para "${query}".</div>`;
+            } else {
+                filtered.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full px-4 py-3 hover:bg-cagepa-light/60 dark:hover:bg-slate-800 flex items-center justify-between text-left transition';
+                    btn.innerHTML = `
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100">${item.title}</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.category}</span>
+                    `;
+                    btn.onclick = () => {
+                        box.classList.add('hidden');
+                        item.action();
+                    };
+                    list.appendChild(btn);
+                });
+            }
+            box.classList.remove('hidden');
+        }
+
+        function executeHeroSearch() {
+            const val = document.getElementById('heroSearchInput').value.toLowerCase();
+            document.getElementById('searchSuggestionsBox').classList.add('hidden');
+            if (val.includes('via') || val.includes('conta')) openServiceModal('segunda-via');
+            else if (val.includes('vazamento') || val.includes('falta')) openServiceModal('vazamento');
+            else if (val.includes('os') || val.includes('rastrear') || val.includes('protocolo')) scrollToSection('rastreador-os');
+            else if (val.includes('simula') || val.includes('tarifa')) scrollToSection('simulador-tarifa');
+            else if (val.includes('qualidade')) scrollToSection('qualidade-agua');
+            else openServiceModal('segunda-via');
+        }
+
+        document.addEventListener('click', (e) => {
+            const box = document.getElementById('searchSuggestionsBox');
+            const input = document.getElementById('heroSearchInput');
+            if (box && !box.contains(e.target) && e.target !== input) box.classList.add('hidden');
+        });
+
+        // =====================================================================
+        // 3. MAPA INTERATIVO DA PARAÍBA + PAINEL DE OPERAÇÃO
+        // =====================================================================
+        const pbRegionalData = {
+            'litoral': {
+                code: 'GRLI',
+                name: 'Gerência Regional do Litoral',
+                headquarters: 'João Pessoa',
+                municipalities: 'João Pessoa, Cabedelo, Bayeux, Santa Rita, Conde e Mamanguape',
+                status: 'normal',
+                statusText: 'Operação Normal (100%)',
+                description: 'Sistemas produtores operando com vazão plena e pressão regularizada na Região Metropolitana de João Pessoa.',
+                affectedAreas: 'Nenhuma interrupção programada hoje.',
+                forecast: 'Abastecimento contínuo 24h',
+                reservoirs: [
+                    { name: 'Sistema Gramame / Mamuaba', level: 94.2, color: 'bg-emerald-500' },
+                    { name: 'Barragem de Marés', level: 88.5, color: 'bg-emerald-500' }
+                ]
+            },
+            'borborema': {
+                code: 'GRBO',
+                name: 'Gerência Regional da Borborema',
+                headquarters: 'Campina Grande',
+                municipalities: 'Campina Grande, Queimadas, Lagoa Seca, Pocinhos e Esperança',
+                status: 'manutencao',
+                statusText: 'Manutenção Programada',
+                description: 'Substituição preventiva de conjunto motobomba de alta eficiência na Estação Elevatória de Gravatá.',
+                affectedAreas: 'Catolé, Sandra Cavalcanti, Itararé e Tambor (Campina Grande).',
+                forecast: 'Normalização gradual a partir das 18h00',
+                reservoirs: [
+                    { name: 'Açude Epitácio Pessoa (Boqueirão)', level: 67.8, color: 'bg-cagepa-cyan' },
+                    { name: 'Açude de Camará', level: 54.1, color: 'bg-amber-500' }
+                ]
+            },
+            'espinharas': {
+                code: 'GRES',
+                name: 'Gerência Regional das Espinharas',
+                headquarters: 'Patos',
+                municipalities: 'Patos, Teixeira, Santa Luzia, São Mamede e Malta',
+                status: 'normal',
+                statusText: 'Operação Normal',
+                description: 'Sistema adutor Coremas/Sabugi operando dentro dos padrões normais de pressão e distribuição.',
+                affectedAreas: 'Abastecimento regularizado nos setores Norte e Sul.',
+                forecast: 'Abastecimento contínuo',
+                reservoirs: [
+                    { name: 'Complexo Coremas / Mãe d\'Água', level: 61.4, color: 'bg-cagepa-blue' },
+                    { name: 'Açude Jatobá / Farinha', level: 58.9, color: 'bg-sky-500' }
+                ]
+            },
+            'alto-piranhas': {
+                code: 'GRAP',
+                name: 'Gerência Regional do Alto Piranhas',
+                headquarters: 'Sousa / Cajazeiras',
+                municipalities: 'Sousa, Cajazeiras, Pombal, Catolé do Rocha e São Bento',
+                status: 'intermitencia',
+                statusText: 'Alerta • Reparo Emergencial',
+                description: 'Equipe técnica atuando em reparo de tubulação adutora de 300mm próximo ao Distrito Industrial de Sousa.',
+                affectedAreas: 'Jardim Sorrilândia I e II, Mutirão (Sousa). Cajazeiras opera normalmente.',
+                forecast: 'Conclusão prevista às 16h30',
+                reservoirs: [
+                    { name: 'Açude São Gonçalo', level: 72.3, color: 'bg-emerald-500' },
+                    { name: 'Açude Engenheiro Ávidos (Boqueirão)', level: 64.0, color: 'bg-sky-500' }
+                ]
+            }
+        };
+
+        let lockedRegionalId = 'litoral';
+
+        function renderRegionalPanel(regionId) {
+            const data = pbRegionalData[regionId];
+            if (!data) return;
+
+            let badgeStyle = 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60';
+            let dotStyle = 'bg-emerald-500';
+            if (data.status === 'manutencao') {
+                badgeStyle = 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/60';
+                dotStyle = 'bg-amber-500';
+            } else if (data.status === 'intermitencia') {
+                badgeStyle = 'bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800/60';
+                dotStyle = 'bg-sky-500';
+            }
+
+            const panel = document.getElementById('regionalDetailPanel');
+            panel.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-cagepa-blue text-white font-display font-extrabold text-xs">${data.code}</span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${badgeStyle}">
+                            <span class="w-2 h-2 rounded-full ${dotStyle}"></span>
+                            ${data.statusText}
+                        </span>
+                    </div>
+
+                    <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">${data.name}</h3>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 mb-4">Abrangência: ${data.municipalities}</p>
+
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2.5 mb-5">
+                        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${data.description}</p>
+                        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs space-y-1">
+                            <p class="text-slate-600 dark:text-slate-400"><strong>Setores / Bairros:</strong> ${data.affectedAreas}</p>
+                            <p class="text-cagepa-blue dark:text-sky-400 font-bold">⏱ Previsão: ${data.forecast}</p>
+                        </div>
+                    </div>
+
+                    <!-- Mananciais da Regional -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
+                            <i data-lucide="waves" class="w-4 h-4 text-cagepa-cyan"></i>
+                            Mananciais da Regional (AESA / CAGEPA)
+                        </h4>
+                        <div class="space-y-3.5">
+                            ${data.reservoirs.map(res => `
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-200">${res.name}</span>
+                                        <span class="text-cagepa-blue dark:text-sky-400">${res.level}%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full ${res.color} rounded-full transition-all duration-700" style="width: ${res.level}%"></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                    <button onclick="openServiceModal('vazamento')" class="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Informar ocorrência nesta regional
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function updateMapHighlights(activeId) {
+            document.querySelectorAll('.pb-region').forEach(el => el.classList.remove('selected-region'));
+            const targetPath = document.getElementById(`region-${activeId}`);
+            if (targetPath) targetPath.classList.add('selected-region');
+
+            document.querySelectorAll('.map-pill-btn').forEach(btn => {
+                btn.classList.remove('bg-cagepa-blue', 'text-white', 'font-bold');
+                btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-semibold');
+            });
+            const activeBtn = document.getElementById(`btn-map-${activeId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-semibold');
+                activeBtn.classList.add('bg-cagepa-blue', 'text-white', 'font-bold');
+            }
+        }
+
+        function selectRegionalMap(regionId) {
+            lockedRegionalId = regionId;
+            updateMapHighlights(regionId);
+            renderRegionalPanel(regionId);
+        }
+
+        function previewRegionalMap(regionId) {
+            updateMapHighlights(regionId);
+            renderRegionalPanel(regionId);
+        }
+
+        // Inicializar Mapa na GRLI (Litoral)
+        selectRegionalMap('litoral');
+
+        // =====================================================================
+        // 4. RASTREADOR DE ORDEM DE SERVIÇO (OS) & LIVE TRACKING
+        // =====================================================================
+        const protocolsDatabase = {
+            'OS-2026-491820': {
+                protocol: 'OS-2026-491820',
+                service: 'Reparo de Vazamento em Ramal Predial',
+                location: 'Rua Tabelião Stanislau Eloy, 512 — Castelo Branco, João Pessoa/PB',
+                team: 'Equipe Móvel GRLI-04 (Viatura #118)',
+                forecast: 'Hoje, entre 13h30 e 15h00',
+                currentStep: 3, // 1 a 4
+                steps: [
+                    { title: 'Protocolo Registrado', time: 'Hoje • 10:15', desc: 'Solicitação recebida via Portal Digital CAGEPA.' },
+                    { title: 'Equipe Designada', time: 'Hoje • 10:42', desc: 'Ordem despachada pelo CCO para a equipe GRLI-04.' },
+                    { title: 'Em Execução no Local', time: 'Hoje • 11:55', desc: 'Técnicos no endereço realizando escavação e vedação.' },
+                    { title: 'Serviço Concluído', time: 'Aguardando', desc: 'Testes de pressão e recomposição do pavimento.' }
+                ]
+            },
+            'OS-2026-310455': {
+                protocol: 'OS-2026-310455',
+                service: 'Religação de Água por Pagamento',
+                location: 'Av. Severino Cabral, 890 — Catolé, Campina Grande/PB',
+                team: 'Equipe Comercial GRBO-02',
+                forecast: 'Finalizado às 09:40',
+                currentStep: 4,
+                steps: [
+                    { title: 'Protocolo Registrado', time: 'Ontem • 16:20', desc: 'Compensação bancária confirmada automaticamente.' },
+                    { title: 'Equipe Designada', time: 'Hoje • 08:05', desc: 'Roteirizado para atendimento matutino.' },
+                    { title: 'Em Execução no Local', time: 'Hoje • 09:22', desc: 'Técnico no cavalete realizando desbloqueio.' },
+                    { title: 'Serviço Concluído', time: 'Hoje • 09:40', desc: 'Abastecimento restabelecido com sucesso.' }
+                ]
+            }
+        };
+
+        function loadProtocolTracking(protocolCode) {
+            const cleanCode = protocolCode.trim().toUpperCase();
+            document.getElementById('protocolSearchInput').value = cleanCode;
+
+            let osData = protocolsDatabase[cleanCode];
+            if (!osData) {
+                // Gerar visualização dinâmica caso o usuário digite um protocolo customizado
+                osData = {
+                    protocol: cleanCode,
+                    service: 'Vistoria Técnica Operacional',
+                    location: 'Endereço vinculado ao protocolo informado — Paraíba/PB',
+                    team: 'Equipe Regional de Plantão CAGEPA',
+                    forecast: 'Hoje, em até 3 horas',
+                    currentStep: 2,
+                    steps: [
+                        { title: 'Protocolo Registrado', time: 'Hoje • Recente', desc: 'Chamado validado no sistema comercial.' },
+                        { title: 'Equipe Designada', time: 'Em andamento', desc: 'Viatura mais próxima acionada pelo CCO.' },
+                        { title: 'Em Execução no Local', time: 'Aguardando', desc: 'Deslocamento até o ponto informado.' },
+                        { title: 'Serviço Concluído', time: 'Aguardando', desc: 'Baixa técnica e encerramento da OS.' }
+                    ]
+                };
+            }
+
+            const container = document.getElementById('osTrackingDisplay');
+            container.innerHTML = `
+                <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80">
+                    <!-- Cabeçalho da OS -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-6 mb-6 border-b border-slate-200 dark:border-slate-700">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase text-slate-400 block">Protocolo / Serviço</span>
+                            <span class="font-mono font-extrabold text-cagepa-blue dark:text-sky-400 text-base">${osData.protocol}</span>
+                            <p class="text-sm font-bold text-slate-800 dark:text-slate-100 mt-0.5">${osData.service}</p>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase text-slate-400 block">Localidade & Equipe</span>
+                            <p class="text-xs font-semibold text-slate-700 dark:text-slate-300 mt-0.5">${osData.location}</p>
+                            <p class="text-xs text-cagepa-primary dark:text-sky-400 font-bold mt-1">🚐 ${osData.team}</p>
+                        </div>
+                        <div class="md:text-right">
+                            <span class="text-[11px] font-bold uppercase text-slate-400 block">Previsão de Atendimento</span>
+                            <span class="inline-block mt-1 px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold text-xs border border-transparent dark:border-emerald-800/60">
+                                ⏱ ${osData.forecast}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Visual de 4 Etapas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${osData.steps.map((step, index) => {
+                            const stepNum = index + 1;
+                            const isCompleted = stepNum < osData.currentStep;
+                            const isCurrent = stepNum === osData.currentStep;
+
+                            let cardBorder = 'border-slate-200 dark:border-slate-700/70 bg-white dark:bg-slate-900 opacity-70';
+                            let badgeBg = 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400';
+                            let statusLabel = 'Pendente';
+
+                            if (isCompleted) {
+                                cardBorder = 'border-emerald-300 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30';
+                                badgeBg = 'bg-emerald-500 text-white';
+                                statusLabel = 'Concluído';
+                            } else if (isCurrent) {
+                                cardBorder = 'border-cagepa-cyan dark:border-sky-500 bg-white dark:bg-slate-900 ring-2 ring-cagepa-cyan/25 shadow-md';
+                                badgeBg = 'bg-cagepa-blue text-white animate-pulse';
+                                statusLabel = 'Etapa Atual';
+                            }
+
+                            return `
+                                <div class="rounded-2xl p-4 border ${cardBorder} transition-all">
+                                    <div class="flex items-center justify-between mb-2.5">
+                                        <span class="w-7 h-7 rounded-full ${badgeBg} font-display font-extrabold text-xs flex items-center justify-center">
+                                            ${isCompleted ? '✓' : stepNum}
+                                        </span>
+                                        <span class="text-[11px] font-bold ${isCurrent ? 'text-cagepa-blue dark:text-sky-400' : 'text-slate-500 dark:text-slate-400'}">${statusLabel}</span>
+                                    </div>
+                                    <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white">${step.title}</h4>
+                                    <span class="text-[11px] font-semibold text-slate-400 block mb-1.5">${step.time}</span>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${step.desc}</p>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function trackProtocolSubmit(e) {
+            e.preventDefault();
+            const val = document.getElementById('protocolSearchInput').value;
+            if (!val.trim()) {
+                showToast('Digite um número de protocolo para rastrear.');
+                return;
+            }
+            loadProtocolTracking(val);
+            showToast(`Status atualizado para o protocolo ${val.toUpperCase()}`);
+        }
+
+        // Inicializar rastreador com protocolo padrão
+        loadProtocolTracking('OS-2026-491820');
+
+        // =====================================================================
+        // 5. SIMULADOR INTERATIVO DE CONSUMO E TARIFA CAGEPA
+        // =====================================================================
+        let currentTariffCategory = 'residencial';
+
+        function setTariffCategory(cat, btnEl) {
+            currentTariffCategory = cat;
+            document.querySelectorAll('.tariff-cat-btn').forEach(b => {
+                b.classList.remove('bg-cagepa-blue', 'text-white', 'font-bold');
+                b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-semibold', 'border', 'border-slate-200', 'dark:border-slate-700');
+            });
+            btnEl.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-semibold', 'border', 'border-slate-200', 'dark:border-slate-700');
+            btnEl.classList.add('bg-cagepa-blue', 'text-white', 'font-bold');
+            updateTariffSimulation();
+        }
+
+        function setConsumptionByPeople(people) {
+            const map = { 1: 5, 2: 9, 3: 13, 4: 17, 6: 25 };
+            const m3 = map[people] || 14;
+            document.getElementById('consumptionSlider').value = m3;
+            updateTariffSimulation();
+            showToast(`Consumo estimado ajustado para ${people} pessoa(s): ${m3} m³`);
+        }
+
+        function updateTariffSimulation() {
+            const m3 = parseInt(document.getElementById('consumptionSlider').value, 10);
+            const hasSewage = document.getElementById('sewageToggle').checked;
+
+            document.getElementById('consumptionValueDisplay').textContent = m3;
+            document.getElementById('litersValueDisplay').textContent = (m3 * 1000).toLocaleString('pt-BR');
+
+            // Cálculo progressivo realista baseado na estrutura tarifária ARPB/CAGEPA
+            let waterValue = 0;
+            let bracketText = '';
+            let categoryLabel = 'Residencial Normal';
+
+            if (currentTariffCategory === 'social') {
+                categoryLabel = 'Tarifa Social';
+                if (m3 <= 10) {
+                    waterValue = 16.80;
+                    bracketText = 'Faixa Social Mínima (até 10 m³)';
+                } else if (m3 <= 20) {
+                    waterValue = 16.80 + (m3 - 10) * 3.40;
+                    bracketText = 'Faixa Social Intermediária (11 a 20 m³)';
+                } else {
+                    waterValue = 16.80 + (10 * 3.40) + (m3 - 20) * 6.90;
+                    bracketText = 'Faixa Social Excedente (acima de 20 m³)';
+                }
+            } else if (currentTariffCategory === 'comercial') {
+                categoryLabel = 'Comercial';
+                if (m3 <= 10) {
+                    waterValue = 89.50;
+                    bracketText = 'Tarifa Comercial Mínima (até 10 m³)';
+                } else {
+                    waterValue = 89.50 + (m3 - 10) * 11.40;
+                    bracketText = 'Faixa Comercial Excedente (acima de 10 m³)';
+                }
+            } else {
+                categoryLabel = 'Residencial Normal';
+                if (m3 <= 10) {
+                    waterValue = 47.20;
+                    bracketText = 'Faixa 1 • Tarifa Mínima Residencial (até 10 m³)';
+                } else if (m3 <= 20) {
+                    waterValue = 47.20 + (m3 - 10) * 6.45;
+                    bracketText = 'Faixa 2 • Consumo Moderado (11 a 20 m³)';
+                } else if (m3 <= 30) {
+                    waterValue = 47.20 + (10 * 6.45) + (m3 - 20) * 9.80;
+                    bracketText = 'Faixa 3 • Consumo Elevado (21 a 30 m³)';
+                } else {
+                    waterValue = 47.20 + (10 * 6.45) + (10 * 9.80) + (m3 - 30) * 13.50;
+                    bracketText = 'Faixa 4 • Alto Consumo (acima de 30 m³)';
+                }
+            }
+
+            const sewageValue = hasSewage ? waterValue * 0.80 : 0;
+            const total = waterValue + sewageValue;
+
+            const fmt = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            document.getElementById('simCategoryBadge').textContent = categoryLabel;
+            document.getElementById('simTotalAmount').textContent = fmt(total);
+            document.getElementById('simBracketInfo').textContent = bracketText;
+            document.getElementById('simWaterAmount').textContent = fmt(waterValue);
+            document.getElementById('simSewageAmount').textContent = hasSewage ? fmt(sewageValue) : 'R$ 0,00 (Sem rede)';
+
+            const waterPct = total > 0 ? Math.round((waterValue / total) * 100) : 100;
+            const sewagePct = 100 - waterPct;
+            document.getElementById('simWaterBar').style.width = waterPct + '%';
+            document.getElementById('simSewageBar').style.width = sewagePct + '%';
+
+            const tipEl = document.getElementById('simEcoTip');
+            if (m3 <= 10) {
+                tipEl.textContent = 'Excelente! Seu consumo está dentro da cota mínima de 10 m³ (10.000 litros), garantindo o menor valor da tarifa.';
+            } else if (m3 <= 20) {
+                tipEl.textContent = 'Consumo equilibrado! Reduzir apenas 5 minutos no banho diário pode economizar até 3 m³ por mês na sua fatura.';
+            } else {
+                tipEl.textContent = 'Atenção: Acima de 20 m³ aplica-se a tarifa progressiva. Verifique possíveis vazamentos internos na caixa acoplada ou boia da caixa d\'água.';
+            }
+        }
+
+        updateTariffSimulation();
+
+        // =====================================================================
+        // 6. CENTRAL DE QUALIDADE DA ÁGUA POR CIDADE / BAIRRO
+        // =====================================================================
+        const waterQualityDatabase = {
+            'jp-mangabeira': {
+                city: 'João Pessoa — Mangabeira / Bancários',
+                eta: 'ETA Gramame (Sistema Integrado Litoral)',
+                sampleDate: 'Análise realizada hoje às 08:00',
+                turbidity: { value: '0,38 uT', limit: 'Máx. 5,0 uT', pct: 12 },
+                chlorine: { value: '1,45 mg/L', limit: '0,2 a 5,0 mg/L', pct: 48 },
+                ph: { value: '7,2', limit: '6,0 a 9,5', pct: 60 },
+                color: { value: '2,1 uH', limit: 'Máx. 15,0 uH', pct: 14 }
+            },
+            'jp-manaira': {
+                city: 'João Pessoa — Manaíra / Tambaú',
+                eta: 'ETA Marés / Gramame',
+                sampleDate: 'Análise realizada hoje às 08:15',
+                turbidity: { value: '0,32 uT', limit: 'Máx. 5,0 uT', pct: 10 },
+                chlorine: { value: '1,60 mg/L', limit: '0,2 a 5,0 mg/L', pct: 52 },
+                ph: { value: '7,1', limit: '6,0 a 9,5', pct: 58 },
+                color: { value: '1,8 uH', limit: 'Máx. 15,0 uH', pct: 12 }
+            },
+            'jp-centro': {
+                city: 'João Pessoa — Centro / Jaguaribe',
+                eta: 'ETA Marés',
+                sampleDate: 'Análise realizada hoje às 07:50',
+                turbidity: { value: '0,41 uT', limit: 'Máx. 5,0 uT', pct: 14 },
+                chlorine: { value: '1,52 mg/L', limit: '0,2 a 5,0 mg/L', pct: 50 },
+                ph: { value: '7,0', limit: '6,0 a 9,5', pct: 55 },
+                color: { value: '2,4 uH', limit: 'Máx. 15,0 uH', pct: 16 }
+            },
+            'cg-catole': {
+                city: 'Campina Grande — Catolé / Itararé',
+                eta: 'ETA Gravatá (Sistema Boqueirão)',
+                sampleDate: 'Análise realizada hoje às 08:30',
+                turbidity: { value: '0,45 uT', limit: 'Máx. 5,0 uT', pct: 15 },
+                chlorine: { value: '1,70 mg/L', limit: '0,2 a 5,0 mg/L', pct: 55 },
+                ph: { value: '7,4', limit: '6,0 a 9,5', pct: 63 },
+                color: { value: '2,9 uH', limit: 'Máx. 15,0 uH', pct: 19 }
+            },
+            'cg-centro': {
+                city: 'Campina Grande — Centro / Prata',
+                eta: 'ETA Gravatá (Sistema Boqueirão)',
+                sampleDate: 'Análise realizada hoje às 08:20',
+                turbidity: { value: '0,40 uT', limit: 'Máx. 5,0 uT', pct: 13 },
+                chlorine: { value: '1,65 mg/L', limit: '0,2 a 5,0 mg/L', pct: 54 },
+                ph: { value: '7,3', limit: '6,0 a 9,5', pct: 61 },
+                color: { value: '2,5 uH', limit: 'Máx. 15,0 uH', pct: 17 }
+            },
+            'patos': {
+                city: 'Patos — Centro / Belo Horizonte',
+                eta: 'ETA Coremas / Sabugi',
+                sampleDate: 'Análise realizada hoje às 09:00',
+                turbidity: { value: '0,49 uT', limit: 'Máx. 5,0 uT', pct: 16 },
+                chlorine: { value: '1,80 mg/L', limit: '0,2 a 5,0 mg/L', pct: 58 },
+                ph: { value: '7,5', limit: '6,0 a 9,5', pct: 65 },
+                color: { value: '3,1 uH', limit: 'Máx. 15,0 uH', pct: 20 }
+            },
+            'sousa': {
+                city: 'Sousa — Centro / Jardim Sorrilândia',
+                eta: 'ETA São Gonçalo',
+                sampleDate: 'Análise realizada hoje às 08:45',
+                turbidity: { value: '0,44 uT', limit: 'Máx. 5,0 uT', pct: 15 },
+                chlorine: { value: '1,75 mg/L', limit: '0,2 a 5,0 mg/L', pct: 56 },
+                ph: { value: '7,4', limit: '6,0 a 9,5', pct: 63 },
+                color: { value: '2,8 uH', limit: 'Máx. 15,0 uH', pct: 18 }
+            },
+            'cabedelo': {
+                city: 'Cabedelo — Intermares / Centro',
+                eta: 'ETA Gramame / Marés',
+                sampleDate: 'Análise realizada hoje às 08:10',
+                turbidity: { value: '0,35 uT', limit: 'Máx. 5,0 uT', pct: 11 },
+                chlorine: { value: '1,40 mg/L', limit: '0,2 a 5,0 mg/L', pct: 46 },
+                ph: { value: '7,1', limit: '6,0 a 9,5', pct: 58 },
+                color: { value: '2,0 uH', limit: 'Máx. 15,0 uH', pct: 13 }
+            },
+            'santarita': {
+                city: 'Santa Rita — Tibiri / Centro',
+                eta: 'ETA Marés / Poços Profundos',
+                sampleDate: 'Análise realizada hoje às 08:05',
+                turbidity: { value: '0,39 uT', limit: 'Máx. 5,0 uT', pct: 13 },
+                chlorine: { value: '1,50 mg/L', limit: '0,2 a 5,0 mg/L', pct: 49 },
+                ph: { value: '7,0', limit: '6,0 a 9,5', pct: 55 },
+                color: { value: '2,2 uH', limit: 'Máx. 15,0 uH', pct: 15 }
+            }
+        };
+
+        function renderWaterQuality(key) {
+            const d = waterQualityDatabase[key] || waterQualityDatabase['jp-mangabeira'];
+            const container = document.getElementById('waterQualityContainer');
+
+            const metrics = [
+                { label: 'Turbidez', val: d.turbidity.value, ref: d.turbidity.limit, pct: d.turbidity.pct, desc: 'Transparência da água tratada' },
+                { label: 'Cloro Residual Livre', val: d.chlorine.value, ref: d.chlorine.limit, pct: d.chlorine.pct, desc: 'Proteção bacteriológica na rede' },
+                { label: 'Potencial Hidrogeniônico (pH)', val: d.ph.value, ref: d.ph.limit, pct: d.ph.pct, desc: 'Equilíbrio ácido-básico ideal' },
+                { label: 'Cor Aparente', val: d.color.value, ref: d.color.limit, pct: d.color.pct, desc: 'Ausência de partículas dissolvidas' }
+            ];
+
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200/80 dark:border-slate-800">
+                    <div>
+                        <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">${d.city}</h3>
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Unidade Produtora: <strong class="text-slate-700 dark:text-slate-200">${d.eta}</strong> • ${d.sampleDate}</p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold self-start md:self-auto">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                        100% Dentro dos padrões da Portaria GM/MS nº 888
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    ${metrics.map(m => `
+                        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700/80">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${m.label}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">Conforme</span>
+                            </div>
+                            <div class="font-display font-extrabold text-2xl text-cagepa-blue dark:text-sky-400 my-1">${m.val}</div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 block mb-3">Padrão MS: ${m.ref}</span>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cagepa-cyan to-emerald-500 rounded-full" style="width: ${m.pct}%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-2">${m.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        renderWaterQuality('jp-mangabeira');
+
+        // =====================================================================
+        // 7. NOTÍCIAS & COMUNICADOS OFICIAIS
+        // =====================================================================
+        const newsDatabase = [
+            {
+                id: 1,
+                category: 'Obras',
+                date: '02 Dez 2026',
+                title: 'CAGEPA avança com modernização da rede adutora na Grande João Pessoa e beneficia 180 mil moradores',
+                excerpt: 'Obras incluem instalação de válvulas inteligentes de controle de pressão e substituição de tubulações antigas por PEAD de alta resistência.',
+                content: 'A Companhia de Águas e Esgotos da Paraíba (CAGEPA) concluiu uma nova etapa do programa de modernização da rede de distribuição na Região Metropolitana de João Pessoa. Com investimento focado na redução de perdas e estabilidade operacional, mais de 180 mil habitantes passam a contar com maior regularidade no fornecimento e telemetria automatizada 24 horas.'
+            },
+            {
+                id: 2,
+                category: 'Institucional',
+                date: '30 Nov 2026',
+                title: 'Tarifa Social Água: saiba como atualizar seu CadÚnico e garantir desconto na fatura mensal',
+                excerpt: 'Famílias paraibanas inscritas no Cadastro Único têm direito à tarifa diferenciada para consumo residencial.',
+                content: 'O programa Tarifa Social Água da CAGEPA garante condições especiais de pagamento para famílias de baixa renda em toda a Paraíba. Para manter o benefício ativo, o titular da conta deve estar com o CadÚnico atualizado junto ao CRAS do seu município e possuir matrícula residencial ativa.'
+            },
+            {
+                id: 3,
+                category: 'Abastecimento',
+                date: '28 Nov 2026',
+                title: 'Comunicado: Manutenção preventiva no sistema elevatório de Campina Grande ocorre nesta quarta-feira',
+                excerpt: 'Equipes técnicas atuam na melhoria elétrica e mecânica da estação para garantir segurança hídrica no verão.',
+                content: 'A Gerência Regional da Borborema informa que realiza manutenção preventiva programada no sistema de bombeamento que atende parte da Zona Sul de Campina Grande. A retomada do abastecimento acontece de forma gradual logo após a conclusão dos serviços.'
+            },
+            {
+                id: 4,
+                category: 'Editais',
+                date: '25 Nov 2026',
+                title: 'Publicado edital de licitação eletrônica para ampliação do esgotamento sanitário no Sertão',
+                excerpt: 'Processo licitatório contempla novas redes coletoras e estações elevatórias nos municípios de Patos e Sousa.',
+                content: 'Está disponível no Portal da Transparência da CAGEPA o edital completo para contratação de obras de engenharia destinadas à expansão do sistema de esgotamento sanitário no Sertão paraibano, reafirmando o compromisso estadual com o Novo Marco Legal do Saneamento.'
+            }
+        ];
+
+        function renderNews(category = 'todas') {
+            const container = document.getElementById('newsGridContainer');
+            const filtered = category === 'todas' ? newsDatabase : newsDatabase.filter(n => n.category === category);
+
+            container.innerHTML = filtered.map((news, idx) => `
+                <article onclick="openNewsModal(${news.id})" class="lg:col-span-6 group cursor-pointer bg-slate-50 dark:bg-slate-800/60 hover:bg-white dark:hover:bg-slate-800 rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-slate-700/80 hover:border-cagepa-cyan dark:hover:border-sky-500 shadow-card hover:shadow-soft transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-cagepa-light dark:bg-sky-950 text-cagepa-blue dark:text-sky-300 text-xs font-bold">${news.category}</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">${news.date}</span>
+                        </div>
+                        <h3 class="font-display font-bold ${idx === 0 ? 'text-xl sm:text-2xl' : 'text-lg'} text-slate-900 dark:text-white group-hover:text-cagepa-blue dark:group-hover:text-sky-400 transition leading-snug mb-3">
+                            ${news.title}
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${news.excerpt}</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between">
+                        <span class="text-xs font-bold text-cagepa-blue dark:text-sky-400 inline-flex items-center gap-1">
+                            Ler comunicado completo <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterNews(cat, btnEl) {
+            document.querySelectorAll('.news-tab').forEach(btn => {
+                btn.classList.remove('bg-cagepa-blue', 'text-white', 'font-bold');
+                btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-semibold');
+            });
+            btnEl.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-semibold');
+            btnEl.classList.add('bg-cagepa-blue', 'text-white', 'font-bold');
+            renderNews(cat);
+        }
+
+        function openNewsModal(id) {
+            const article = newsDatabase.find(n => n.id === id);
+            if (!article) return;
+            document.getElementById('modalTitle').textContent = article.category;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="space-y-4">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Publicado em ${article.date} • Assessoria de Comunicação CAGEPA</span>
+                    <h4 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-snug">${article.title}</h4>
+                    <div class="p-4 rounded-2xl bg-cagepa-light/60 dark:bg-sky-950/70 border border-cagepa-cyan/20 dark:border-sky-800/60 text-sm text-cagepa-blue dark:text-sky-300 font-medium">
+                        ${article.excerpt}
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">${article.content}</p>
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                        <button onclick="closeUniversalModal()" class="btn-hc px-5 py-2.5 rounded-xl bg-cagepa-blue text-white font-bold text-sm">Fechar Leitura</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('universalModal').classList.remove('hidden');
+        }
+
+        renderNews('todas');
+
+        // =====================================================================
+        // 8. MODAIS DE AUTOATENDIMENTO (2ª VIA, VAZAMENTO INTEGRADO À OS, ETC.)
+        // =====================================================================
+        function closeUniversalModal() {
+            document.getElementById('universalModal').classList.add('hidden');
+        }
+
+        function openServiceModal(type) {
+            const titleEl = document.getElementById('modalTitle');
+            const bodyEl = document.getElementById('modalBody');
+
+            if (type === 'segunda-via') {
+                titleEl.textContent = '2ª Via Expressa & Pagamento PIX';
+                bodyEl.innerHTML = `
+                    <div class="space-y-5">
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Informe a <strong>Matrícula do Imóvel</strong> e o CPF/CNPJ do titular para emitir sua fatura.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Matrícula CAGEPA</label>
+                                <input type="text" id="inputMatricula" placeholder="Ex: 0482910-4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-cagepa-cyan focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">CPF / CNPJ do Titular</label>
+                                <input type="text" id="inputCpf" placeholder="000.000.000-00" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-cagepa-cyan focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="fillExampleInvoice()" class="text-xs font-bold text-cagepa-blue dark:text-sky-400 hover:underline flex items-center gap-1">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Preencher dados de exemplo
+                            </button>
+                            <button type="button" onclick="simulateInvoiceSearch()" class="btn-hc px-5 py-2.5 rounded-xl bg-cagepa-blue hover:bg-cagepa-navy dark:bg-sky-600 dark:hover:bg-sky-500 text-white font-bold text-sm transition">
+                                Consultar Faturas
+                            </button>
+                        </div>
+
+                        <div id="invoiceResultArea" class="hidden pt-4 border-t border-slate-200 dark:border-slate-800 space-y-4">
+                            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">TITULAR: MARIA HELENA DA SILVA</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Em Aberto</span>
+                                </div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">Endereço: Av. Epitácio Pessoa, 1450 — Tambaú, João Pessoa/PB</p>
+                                
+                                <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                                    <div>
+                                        <span class="text-xs text-slate-500 dark:text-slate-400 block">Referência: <strong>11/2026</strong> • Consumo: 14 m³</span>
+                                        <span class="font-display font-extrabold text-xl text-cagepa-blue dark:text-sky-400">R$ 95,40</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs text-slate-500 dark:text-slate-400 block">Vencimento</span>
+                                        <span class="font-bold text-sm text-slate-800 dark:text-slate-100">10/12/2026</span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 space-y-2">
+                                    <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Linha Digitável (Código de Barras)</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" readonly value="82680000000-4 95400097001-2 04829104202-6 61100000001-8" class="w-full text-xs bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-slate-700 dark:text-slate-200">
+                                        <button onclick="copyToClipboard('826800000004954000970012048291042026611000000018', 'Código de barras copiado!')" class="btn-hc px-3.5 py-2 rounded-xl bg-cagepa-blue dark:bg-sky-600 text-white text-xs font-bold shrink-0">
+                                            Copiar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 flex gap-2">
+                                    <button onclick="copyToClipboard('00020126580014br.gov.bcb.pix0136cagepa-pb-fatura-9540@pix.gov.br5204000053039865802BR5913CAGEPA PB6011JOAO PESSOA62070503***6304E2A1', 'Código PIX Copia e Cola copiado!')" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="qr-code" class="w-4 h-4"></i> Copiar PIX Instantâneo
+                                    </button>
+                                    <button onclick="showToast('Download do PDF da 2ª via iniciado!')" class="py-2.5 px-4 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                        <i data-lucide="download" class="w-4 h-4"></i> PDF
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (type === 'vazamento') {
+                titleEl.textContent = 'Comunicar Vazamento ou Falta d\'Água';
+                bodyEl.innerHTML = `
+                    <form onsubmit="submitOccurrenceForm(event)" class="space-y-4">
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Sua solicitação gera uma Ordem de Serviço imediata que pode ser acompanhada no <strong>Rastreador de OS</strong>.</p>
+                        
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tipo de Ocorrência *</label>
+                            <select id="occType" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                                <option value="Vazamento de Água na Rua / Calçada">💧 Vazamento de Água na Rua / Calçada</option>
+                                <option value="Vazamento no Cavalete / Hidrômetro">🔧 Vazamento no Cavalete / Hidrômetro</option>
+                                <option value="Esgoto Obstruído / Extravasamento">🚧 Esgoto Obstruído / Extravasamento</option>
+                                <option value="Falta de Água no Imóvel / Bairro">🚱 Falta de Água no Imóvel / Bairro</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Município *</label>
+                                <select id="occCity" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                                    <option value="João Pessoa">João Pessoa</option>
+                                    <option value="Campina Grande">Campina Grande</option>
+                                    <option value="Patos">Patos</option>
+                                    <option value="Sousa">Sousa</option>
+                                    <option value="Cajazeiras">Cajazeiras</option>
+                                    <option value="Cabedelo">Cabedelo</option>                                    <option value="Santa Rita">Santa Rita</option>
+                                    <option value="Guarabira">Guarabira</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Bairro *</label>
+                                <input type="text" id="occNeighborhood" required placeholder="Ex: Manaíra, Centro, Catolé..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Endereço e Referência *</label>
+                                <button type="button" onclick="simulateGeolocation()" class="text-[11px] font-bold text-cagepa-cyan dark:text-sky-400 hover:underline flex items-center gap-1">
+                                    <i data-lucide="map-pin" class="w-3 h-3"></i> Usar localização aproximada
+                                </button>
+                            </div>
+                            <input type="text" id="occAddress" required placeholder="Rua, número aproximado e ponto de referência" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100">
+                        </div>
+
+                        <div class="pt-2 flex justify-end gap-2">
+                            <button type="button" onclick="closeUniversalModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm">Cancelar</button>
+                            <button type="submit" class="btn-hc px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">Gerar Protocolo de OS</button>
+                        </div>
+
+                        <div id="occurrenceProtocolResult" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"></div>
+                    </form>
+                `;
+            }
+            else if (type === 'religacao') {
+                titleEl.textContent = 'Ligação Nova, Religação & Titularidade';
+                bodyEl.innerHTML = `
+                    <div class="space-y-4 text-sm text-slate-700 dark:text-slate-300">
+                        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-xs">
+                            <strong>Prazo Regulatório (ARPB):</strong> Religação normal em até <strong>24 horas</strong> úteis após compensação; Religação de urgência em até <strong>6 horas</strong>.
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Matrícula do Imóvel</label>
+                            <input type="text" placeholder="Ex: 0482910-4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Serviço Desejado</label>
+                            <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                                <option>Religação Normal (após pagamento)</option>
+                                <option>Religação de Urgência</option>
+                                <option>Pedido de Ligação Nova de Água / Esgoto</option>
+                                <option>Troca de Titularidade da Conta</option>
+                            </select>
+                        </div>
+                        <button onclick="showToast('Solicitação registrada! Protocolo #OS-2026-88412'); closeUniversalModal();" class="btn-hc w-full py-3 rounded-xl bg-cagepa-blue dark:bg-sky-600 text-white font-bold">
+                            Confirmar Solicitação
+                        </button>
+                    </div>
+                `;
+            }
+            else if (type === 'certidao') {
+                titleEl.textContent = 'Certidão Negativa de Débitos (CND)';
+                bodyEl.innerHTML = `
+                    <div class="space-y-4 text-sm text-slate-700 dark:text-slate-300">
+                        <p>Emita gratuitamente a Certidão Negativa de Débitos com autenticação digital válida em todo o território nacional.</p>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Matrícula do Imóvel</label>
+                            <input type="text" value="0482910-4" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100">
+                        </div>
+                        <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 text-teal-900 dark:text-teal-200 text-xs">
+                            <strong>Status da Matrícula 0482910-4:</strong> Apta para emissão imediata. Código de autenticidade: <code>PB-2026-8841-CAGEPA</code>.
+                        </div>
+                        <button onclick="showToast('Certidão Negativa (PDF) gerada com sucesso!'); closeUniversalModal();" class="btn-hc w-full py-3 rounded-xl bg-teal-600 text-white font-bold">
+                            Baixar Certidão Autenticada (PDF)
+                        </button>
+                    </div>
+                `;
+            }
+            else if (type === 'agencia' || type === 'ouvidoria') {
+                titleEl.textContent = type === 'ouvidoria' ? 'Ouvidoria Digital & e-SIC' : 'Agência Virtual CAGEPA';
+                bodyEl.innerHTML = `
+                    <div class="space-y-4 text-sm text-slate-700 dark:text-slate-300">
+                        <p>${type === 'ouvidoria' ? 'Registre elogios, sugestões, denúncias ou reclamações com acompanhamento transparente.' : 'Acesse todos os seus imóveis cadastrados, histórico completo de faturas e serviços contratuais.'}</p>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">CPF ou CNPJ</label>
+                            <input type="text" placeholder="000.000.000-00" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Senha</label>
+                            <input type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100">
+                        </div>
+                        <button onclick="showToast('Autenticação realizada com sucesso!'); closeUniversalModal();" class="btn-hc w-full py-3 rounded-xl bg-cagepa-blue dark:bg-sky-600 text-white font-bold">
+                            Entrar com Gov.br / CAGEPA
+                        </button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('universalModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function fillExampleInvoice() {
+            document.getElementById('inputMatricula').value = '0482910-4';
+            document.getElementById('inputCpf').value = '123.456.789-00';
+            simulateInvoiceSearch();
+        }
+
+        function simulateInvoiceSearch() {
+            const mat = document.getElementById('inputMatricula').value.trim();
+            if (!mat) {
+                showToast('Informe uma matrícula ou clique em "Preencher dados de exemplo".');
+                return;
+            }
+            document.getElementById('invoiceResultArea').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function simulateGeolocation() {
+            document.getElementById('occCity').value = 'João Pessoa';
+            document.getElementById('occNeighborhood').value = 'Tambaú';
+            document.getElementById('occAddress').value = 'Av. Epitácio Pessoa, próximo ao nº 4200 (GPS: -7.1195, -34.8261)';
+            showToast('Localização aproximada preenchida via GPS!');
+        }
+
+        function submitOccurrenceForm(e) {
+            e.preventDefault();
+            const type = document.getElementById('occType').value;
+            const city = document.getElementById('occCity').value;
+            const neighborhood = document.getElementById('occNeighborhood').value;
+            const address = document.getElementById('occAddress').value;
+            const protocolNumber = 'OS-2026-' + Math.floor(100000 + Math.random() * 900000);
+
+            // Salvar no banco em memória para integração direta com o Rastreador de OS
+            protocolsDatabase[protocolNumber] = {
+                protocol: protocolNumber,
+                service: type,
+                location: `${address} — ${neighborhood}, ${city}/PB`,
+                team: 'Equipe de Plantão Acionada (CCO Paraíba)',
+                forecast: 'Hoje, em até 2 horas',
+                currentStep: 2,
+                steps: [
+                    { title: 'Protocolo Registrado', time: 'Agora mesmo', desc: 'Solicitação aberta via Portal CAGEPA.' },
+                    { title: 'Equipe Designada', time: 'Em andamento', desc: 'Despachado pelo CCO para a viatura da área.' },
+                    { title: 'Em Execução no Local', time: 'Aguardando', desc: 'Equipe a caminho do endereço informado.' },
+                    { title: 'Serviço Concluído', time: 'Aguardando', desc: 'Conclusão e validação técnica.' }
+                ]
+            };
+
+            const resultBox = document.getElementById('occurrenceProtocolResult');
+            resultBox.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <div class="space-y-2 text-xs sm:text-sm w-full">
+                        <div class="font-display font-extrabold text-base text-emerald-950">Ordem de Serviço Registrada!</div>
+                        <p>Protocolo: <strong class="font-mono bg-white px-2 py-0.5 rounded border border-emerald-300">${protocolNumber}</strong></p>
+                        <p class="text-xs text-emerald-800">${type} • ${neighborhood} (${city}/PB)</p>
+                        <div class="pt-1 flex flex-wrap gap-2">
+                            <button type="button" onclick="trackNewProtocolNow('${protocolNumber}')" class="btn-hc px-4 py-2 rounded-xl bg-cagepa-blue text-white font-bold text-xs flex items-center gap-1.5">
+                                <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Rastrear este Protocolo Agora
+                            </button>
+                            <button type="button" onclick="copyToClipboard('${protocolNumber}', 'Protocolo ${protocolNumber} copiado!')" class="px-3 py-2 rounded-xl bg-white border border-emerald-300 font-bold text-emerald-800 text-xs">
+                                Copiar Nº
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            resultBox.classList.remove('hidden');
+            lucide.createIcons();
+            showToast(`Protocolo ${protocolNumber} gerado com sucesso!`);
+        }
+
+        function trackNewProtocolNow(protocolCode) {
+            closeUniversalModal();
+            loadProtocolTracking(protocolCode);
+            scrollToSection('rastreador-os');
+            showToast(`Acompanhando ${protocolCode} no Live Tracking!`);
+        }
+
+        // =====================================================================
+        // 9. ASSISTENTE VIRTUAL "GOTA"
+        // =====================================================================
+        function toggleChatWidget(forceOpen = null) {
+            const chatWin = document.getElementById('gotaChatWindow');
+            if (forceOpen === true) chatWin.classList.remove('hidden');
+            else if (forceOpen === false) chatWin.classList.add('hidden');
+            else chatWin.classList.toggle('hidden');
+        }
+
+        function appendChatMessage(sender, htmlText) {
+            const container = document.getElementById('chatMessages');
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `<div class="bg-cagepa-blue dark:bg-sky-600 text-white px-3.5 py-2.5 rounded-2xl rounded-tr-none max-w-[82%] shadow-sm">${htmlText}</div>`;
+            } else {
+                wrapper.className = 'flex justify-start';
+                wrapper.innerHTML = `<div class="bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 px-3.5 py-2.5 rounded-2xl rounded-tl-none border border-slate-200/80 dark:border-slate-800 max-w-[88%] shadow-sm">${htmlText}</div>`;
+            }
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function askGota(question) {
+            appendChatMessage('user', question);
+            const q = question.toLowerCase();
+            let reply = 'Posso ajudar com 2ª via, rastreamento de OS, simulador de tarifas, qualidade da água ou vazamentos. Ligue grátis para o <strong>115</strong>!';
+
+            if (q.includes('2ª via') || q.includes('conta') || q.includes('pix')) {
+                reply = 'Emita sua <strong>2ª Via Expressa</strong> com código de barras e PIX Copia e Cola agora mesmo: <br><button onclick="openServiceModal(\'segunda-via\')" class="mt-2 px-3 py-1.5 rounded-lg bg-cagepa-light text-cagepa-blue font-bold text-xs">Abrir 2ª Via Expressa →</button>';
+            } else if (q.includes('rastrear') || q.includes('os') || q.includes('protocolo')) {
+                reply = 'Você pode acompanhar o deslocamento da equipe técnica em tempo real no nosso <strong>Rastreador de OS</strong>: <br><button onclick="toggleChatWidget(false); scrollToSection(\'rastreador-os\')" class="mt-2 px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs">Ir para Rastreador de OS →</button>';
+            } else if (q.includes('simula') || q.includes('tarifa') || q.includes('valor')) {
+                reply = 'Use nosso <strong>Simulador de Consumo</strong> para estimar o valor de água e esgoto por m³ ou número de moradores: <br><button onclick="toggleChatWidget(false); scrollToSection(\'simulador-tarifa\')" class="mt-2 px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-800 font-bold text-xs">Abrir Simulador →</button>';
+            } else if (q.includes('qualidade') || q.includes('cloro') || q.includes('agua')) {
+                reply = 'Consulte os laudos laboratoriais diários (Turbidez, Cloro e pH) do seu bairro: <br><button onclick="toggleChatWidget(false); scrollToSection(\'qualidade-agua\')" class="mt-2 px-3 py-1.5 rounded-lg bg-teal-100 text-teal-800 font-bold text-xs">Ver Qualidade da Água →</button>';
+            }
+
+            setTimeout(() => appendChatMessage('bot', reply), 320);
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const val = input.value.trim();
+            if (!val) return;
+            input.value = '';
+            askGota(val);
+        }
+    </script>
+</body>
+</html>
